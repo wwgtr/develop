@@ -1,0 +1,26 @@
+name: Publish so.me test APK
+
+on:
+  push:
+    branches: [so-me-release]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the built APK as a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: f6d8fa2
+        run: |
+          set -euo pipefail
+          gh run download 49145873244 -R "$REPO" -n so.me-apk
+          FULL="$(gh api "repos/$REPO/commits/$COMMIT" --jq .sha)"
+          gh release create so-me-test so.me.apk -R "$REPO" --target "$FULL" \
+            --prerelease --title "so.me test build" \
+            --notes "Test build from branch so-me-build, signed with a public debug key. GPL-3.0 source: the so-me-build branch."
