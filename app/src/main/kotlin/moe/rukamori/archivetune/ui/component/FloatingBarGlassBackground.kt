@@ -7,6 +7,13 @@
 
 package moe.rukamori.archivetune.ui.component
 
+import moe.rukamori.archivetune.constants.NavigationBarBackgroundStyle
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
+import moe.rukamori.archivetune.liquid.LocalAppBackdrop
+import moe.rukamori.archivetune.liquid.isLiquidGlassSupported
 import android.os.Build
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -55,6 +62,23 @@ fun FloatingBarGlassBackground(
     val colorScheme = MaterialTheme.colorScheme
     val surfaceColor = if (pureBlack) Color.Black else colorScheme.surfaceContainerHigh
     val isDarkSurface = pureBlack || colorScheme.surface.luminance() < colorScheme.onSurface.luminance()
+    val backdrop = LocalAppBackdrop.current
+    if (backdrop != null && isLiquidGlassSupported) {
+        Box(
+            modifier =
+                modifier.drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { shape },
+                    effects = {
+                        vibrancy()
+                        blur(8.dp.toPx())
+                        lens(24.dp.toPx(), 24.dp.toPx())
+                    },
+                    onDrawSurface = { drawRect(surfaceColor.copy(alpha = 0.4f)) },
+                ),
+        )
+        return
+    }
     if (!isShaderGlassSupported) {
         FrostedGlassBackground(
             hazeState = hazeState,
@@ -130,3 +154,6 @@ private fun FrostedGlassBackground(
             .border(width = 1.dp, brush = rimBrush, shape = shape),
     )
 }
+
+val defaultNavigationBarBackground: NavigationBarBackgroundStyle
+    get() = if (isLiquidGlassSupported) NavigationBarBackgroundStyle.GLASS else NavigationBarBackgroundStyle.THEME

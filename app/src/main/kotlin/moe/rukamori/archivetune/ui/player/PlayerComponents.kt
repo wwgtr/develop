@@ -9,6 +9,8 @@
 
 package moe.rukamori.archivetune.ui.player
 
+import moe.rukamori.archivetune.liquid.AppLiquidSlider
+import moe.rukamori.archivetune.liquid.isLiquidGlassSupported
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -790,7 +792,16 @@ fun StyledPlaybackSlider(
 ) {
     when (sliderStyle) {
         SliderStyle.Standard -> {
-            Slider(
+            if (isLiquidGlassSupported) {
+                AppLiquidSlider(
+                    value = value,
+                    valueRange = valueRange,
+                    onValueChange = onValueChange,
+                    onValueChangeFinished = onValueChangeFinished,
+                    activeColor = activeColor,
+                    modifier = modifier,
+                )
+            } else Slider(
                 value = value,
                 valueRange = valueRange,
                 onValueChange = onValueChange,

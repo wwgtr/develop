@@ -7,6 +7,7 @@
 
 package moe.rukamori.archivetune.ui.screens
 
+import moe.rukamori.archivetune.liquid.MainContent
 import android.net.Uri
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -448,6 +449,9 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/lyrics") {
         LyricsSettings(navController)
+    }
+    composable("settings/liquid_glass") {
+        MainContent()
     }
     composable("settings/internet") {
         InternetSettings(navController)

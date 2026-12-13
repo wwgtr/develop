@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import moe.rukamori.archivetune.ui.component.defaultNavigationBarBackground
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -216,7 +217,7 @@ fun AppearanceSettings(navController: NavController) {
     val (navigationBarBackground, onNavigationBarBackgroundChange) =
         rememberEnumPreference(
             NavigationBarBackgroundStyleKey,
-            defaultValue = NavigationBarBackgroundStyle.THEME,
+            defaultValue = defaultNavigationBarBackground,
         )
     val (navigationBarMode, onNavigationBarModeChange) =
         rememberEnumPreference(

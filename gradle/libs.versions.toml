@@ -64,6 +64,9 @@ activity = { module = "androidx.activity:activity-compose", version.ref = "activ
 navigation = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 hilt-navigation = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigation" }
 wireguard-tunnel = { module = "com.wireguard.android:tunnel", version = "1.0.20230706" }
+backdrop = { module = "io.github.kyant0:backdrop", version = "2.0.2" }
+kyant-shapes = { module = "io.github.kyant0:shapes", version = "1.2.1" }
+compose-material-ripple = { module = "androidx.compose.material:material-ripple", version.ref = "compose" }
 datastore = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "workManager" }
 

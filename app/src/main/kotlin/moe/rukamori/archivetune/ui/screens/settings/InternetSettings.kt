@@ -225,6 +225,16 @@ fun InternetSettings(navController: NavController) {
                 }
             }
 
+            PreferenceGroup(title = stringResource(R.string.liquid_glass_title)) {
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.liquid_glass_gallery)) },
+                        icon = { Icon(painterResource(R.drawable.website), null) },
+                        onClick = { navController.navigate("settings/liquid_glass") },
+                    )
+                }
+            }
+
             PreferenceGroup(title = stringResource(R.string.warp_title)) {
                 item {
                     SwitchPreference(

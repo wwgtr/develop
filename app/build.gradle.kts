@@ -298,6 +298,9 @@ ksp {
 dependencies {
     implementation(libs.guava)
     implementation(libs.wireguard.tunnel)
+    implementation(libs.backdrop)
+    implementation(libs.kyant.shapes)
+    implementation(libs.compose.material.ripple)
     implementation(libs.coroutines.guava)
     implementation(libs.concurrent.futures)
 

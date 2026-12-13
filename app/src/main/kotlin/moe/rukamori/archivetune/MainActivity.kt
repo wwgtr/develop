@@ -9,6 +9,12 @@
 
 package moe.rukamori.archivetune
 
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import moe.rukamori.archivetune.liquid.LocalAppBackdrop
+import moe.rukamori.archivetune.liquid.isLiquidGlassSupported
+import moe.rukamori.archivetune.ui.component.defaultNavigationBarBackground
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -1018,9 +1024,18 @@ class MainActivity : ComponentActivity() {
                     val menuAccountImageUrl by homeViewModel.accountImageUrl.collectAsStateWithLifecycle()
                     val menuHazeState = rememberHazeState()
                     val floatingBarsHazeState = rememberHazeState()
+                    val backdropColor = MaterialTheme.colorScheme.surface
+                    val backdropDraw: ContentDrawScope.() -> Unit =
+                        remember(backdropColor, pureBlack) {
+                            {
+                                drawRect(if (pureBlack) Color.Black else backdropColor)
+                                drawContent()
+                            }
+                        }
+                    val appBackdrop = rememberLayerBackdrop(onDraw = backdropDraw)
                     val navigationBarBackgroundStyle by rememberEnumPreference(
                         key = NavigationBarBackgroundStyleKey,
-                        defaultValue = NavigationBarBackgroundStyle.THEME,
+                        defaultValue = defaultNavigationBarBackground,
                     )
                     val navigationBarMode by rememberEnumPreference(
                         key = NavigationBarModeKey,
@@ -2346,7 +2361,10 @@ class MainActivity : ComponentActivity() {
                                                     }
                                                 }
 
-                                            CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides playerBackDispatcherOwner) {
+                                            CompositionLocalProvider(
+                                                LocalNavigationEventDispatcherOwner provides playerBackDispatcherOwner,
+                                                LocalAppBackdrop provides appBackdrop.takeIf { isLiquidGlassSupported },
+                                            ) {
                                                 BottomSheetPlayer(
                                                     state = playerBottomSheetState,
                                                     navController = navController,
@@ -2396,6 +2414,9 @@ class MainActivity : ComponentActivity() {
                                                             }
                                                         },
                                             ) {
+                                                CompositionLocalProvider(
+                                                    LocalAppBackdrop provides appBackdrop.takeIf { isLiquidGlassSupported },
+                                                ) {
                                                 FloatingNavigationToolbar(
                                                     items = navigationItems,
                                                     pureBlack = pureBlack,
@@ -2431,6 +2452,7 @@ class MainActivity : ComponentActivity() {
                                                         openSearch()
                                                     },
                                                 )
+                                                }
                                             }
 
                                             val homeOverflowFabBottomPadding =
@@ -2679,6 +2701,7 @@ class MainActivity : ComponentActivity() {
                                         modifier =
                                             Modifier
                                                 .then(floatingBarsHazeSourceModifier)
+                                                .then(if (isLiquidGlassSupported) Modifier.layerBackdrop(appBackdrop) else Modifier)
                                                 .then(
                                                     if (isTvDevice) {
                                                         Modifier

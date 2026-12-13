@@ -9,6 +9,9 @@
 
 package moe.rukamori.archivetune.ui.component
 
+import moe.rukamori.archivetune.liquid.AppLiquidSlider
+import moe.rukamori.archivetune.liquid.AppLiquidSwitch
+import moe.rukamori.archivetune.liquid.isLiquidGlassSupported
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -967,7 +970,9 @@ fun SwitchPreference(
         content = null,
         icon = icon,
         trailingContent = {
-            Switch(
+            if (isLiquidGlassSupported) {
+                AppLiquidSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = isEnabled)
+            } else Switch(
                 checked = checked,
                 onCheckedChange = null,
                 enabled = isEnabled,
@@ -1161,20 +1166,29 @@ fun SliderPreference(
 
                     Spacer(Modifier.height(20.dp))
 
-                    val sliderState =
-                        rememberControlledSliderState(
+                    if (isLiquidGlassSupported) {
+                        AppLiquidSlider(
                             value = sliderValue,
+                            onValueChange = { sliderValue = it },
                             valueRange = HISTORY_DURATION_RANGE,
+                            modifier = Modifier.fillMaxWidth(),
                         )
+                    } else {
+                        val sliderState =
+                            rememberControlledSliderState(
+                                value = sliderValue,
+                                valueRange = HISTORY_DURATION_RANGE,
+                            )
 
-                    Slider(
-                        state = sliderState,
-                        onValueChange = { value ->
-                            sliderState.value = value
-                            sliderValue = value
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                        Slider(
+                            state = sliderState,
+                            onValueChange = { value ->
+                                sliderState.value = value
+                                sliderValue = value
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
                 }
             },
         )

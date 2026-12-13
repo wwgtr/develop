@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.component
 
+import moe.rukamori.archivetune.liquid.LocalAppBackdrop
 import android.os.SystemClock
 import android.view.ViewConfiguration
 import androidx.compose.animation.Crossfade
@@ -71,6 +72,29 @@ fun FloatingNavigationToolbar(
     onItemClick: (Screens, Boolean) -> Unit,
     onSearchItemDoubleClick: (() -> Unit)? = null,
 ) {
+    val backdrop = LocalAppBackdrop.current
+    if (backdrop != null &&
+        backgroundStyle == NavigationBarBackgroundStyle.GLASS &&
+        navigationBarMode != NavigationBarMode.APPLE_MUSIC
+    ) {
+        Box(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)),
+            contentAlignment = Alignment.Center,
+        ) {
+            LiquidNavigationBar(
+                items = items,
+                backdrop = backdrop,
+                isSelected = isSelected,
+                onItemClick = onItemClick,
+                onSearchItemDoubleClick = onSearchItemDoubleClick,
+                modifier = Modifier.widthIn(max = NavigationBarMaxWidth).fillMaxWidth(),
+            )
+        }
+        return
+    }
     if (navigationBarMode == NavigationBarMode.APPLE_MUSIC) {
         AppleMusicNavigationToolbar(
             items = items,
