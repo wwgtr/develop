@@ -1,6 +1,11 @@
 // Ported from Kyant0/AndroidLiquidGlass (Apache-2.0), see LICENSE in this folder. Modified for ArchiveTune.
 package moe.rukamori.archivetune.liquid.components
 
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,6 +46,14 @@ fun LiquidButton(
     isInteractive: Boolean = true,
     tint: Color = Color.Unspecified,
     surfaceColor: Color = Color.Unspecified,
+    enabled: Boolean = true,
+    onLongClick: (() -> Unit)? = null,
+    interactionSource: MutableInteractionSource? = null,
+    refract: Boolean = true,
+    minWidth: Dp = Dp.Unspecified,
+    minHeight: Dp = 48.dp,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
+    spacing: Dp = 8.dp,
     content: @Composable RowScope.() -> Unit
 ) {
     val animationScope = rememberCoroutineScope()
@@ -57,9 +70,12 @@ fun LiquidButton(
                 backdrop = backdrop,
                 shape = { Capsule() },
                 effects = {
-                    vibrancy()
-                    blur(2f.dp.toPx())
-                    lens(12f.dp.toPx(), 24f.dp.toPx())
+                    // Blurring or bending a flat colour changes nothing, so lists skip that cost.
+                    if (refract) {
+                        vibrancy()
+                        blur(2f.dp.toPx())
+                        lens(12f.dp.toPx(), 24f.dp.toPx())
+                    }
                 },
                 layerBlock = if (isInteractive) {
                     {
@@ -99,14 +115,16 @@ fun LiquidButton(
                     }
                 }
             )
-            .clickable(
-                interactionSource = null,
+            .combinedClickable(
+                interactionSource = interactionSource,
                 indication = if (isInteractive) null else LocalIndication.current,
+                enabled = enabled,
                 role = Role.Button,
-                onClick = onClick
+                onClick = onClick,
+                onLongClick = onLongClick
             )
             .then(
-                if (isInteractive) {
+                if (isInteractive && enabled) {
                     Modifier
                         .then(interactiveHighlight.modifier)
                         .then(interactiveHighlight.gestureModifier)
@@ -114,9 +132,9 @@ fun LiquidButton(
                     Modifier
                 }
             )
-            .height(48f.dp)
-            .padding(horizontal = 16f.dp),
-        horizontalArrangement = Arrangement.spacedBy(8f.dp, Alignment.CenterHorizontally),
+            .defaultMinSize(minWidth = minWidth, minHeight = minHeight)
+            .padding(contentPadding),
+        horizontalArrangement = Arrangement.spacedBy(spacing, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
         content = content
     )

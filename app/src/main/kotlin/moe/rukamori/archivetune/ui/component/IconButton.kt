@@ -7,6 +7,8 @@
 
 package moe.rukamori.archivetune.ui.component
 
+import androidx.compose.foundation.layout.PaddingValues
+import moe.rukamori.archivetune.liquid.material.GlassButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -46,22 +48,23 @@ fun ResizableIconButton(
     indication: Indication? = null,
     onClick: () -> Unit = {},
 ) {
-    Image(
-        painter = painterResource(icon),
-        contentDescription = null,
-        colorFilter = ColorFilter.tint(color),
-        modifier =
-            modifier
-                .clickable(
-                    indication = indication ?: ripple(bounded = false),
-                    interactionSource = remember { MutableInteractionSource() },
-                    enabled = enabled,
-                    onClick = onClick,
-                ).alpha(if (enabled) 1f else 0.5f),
-    )
+    GlassButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        container = Color.Transparent,
+        content = color,
+        minWidth = 40.dp,
+        contentPadding = PaddingValues(4.dp),
+    ) {
+        Image(
+            painter = painterResource(icon),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(color),
+        )
+    }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun IconButton(
     onClick: () -> Unit,
@@ -72,28 +75,16 @@ fun IconButton(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable () -> Unit,
 ) {
-    Box(
-        modifier =
-            modifier
-                .minimumInteractiveComponentSize()
-                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                .clip(CircleShape)
-                .background(color = colors.containerColor)
-                .combinedClickable(
-                    onClick = onClick,
-                    onLongClick = onLongClick,
-                    enabled = enabled,
-                    role = Role.Button,
-                    interactionSource = interactionSource,
-                    indication =
-                        ripple(
-                            bounded = false,
-                            radius = 24.dp,
-                        ),
-                ),
-        contentAlignment = Alignment.Center,
-    ) {
-        val contentColor = colors.contentColor
-        CompositionLocalProvider(LocalContentColor provides contentColor, content = content)
-    }
+    GlassButton(
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = modifier,
+        enabled = enabled,
+        container = colors.containerColor,
+        content = colors.contentColor,
+        interactionSource = interactionSource,
+        minWidth = 48.dp,
+        minHeight = 48.dp,
+        contentPadding = PaddingValues(0.dp),
+    ) { content() }
 }

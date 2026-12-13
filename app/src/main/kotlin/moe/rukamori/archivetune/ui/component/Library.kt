@@ -45,7 +45,7 @@ fun LibraryArtistListItem(
 ) = ArtistListItem(
     artist = artist,
     trailingContent = {
-        androidx.compose.material3.IconButton(
+        moe.rukamori.archivetune.liquid.material.IconButton(
             onClick = {
                 menuState.show {
                     ArtistMenu(
@@ -113,7 +113,7 @@ fun LibraryAlbumListItem(
     isActive = isActive,
     isPlaying = isPlaying,
     trailingContent = {
-        androidx.compose.material3.IconButton(
+        moe.rukamori.archivetune.liquid.material.IconButton(
             onClick = {
                 menuState.show {
                     AlbumMenu(
@@ -186,7 +186,7 @@ fun LibraryPlaylistListItem(
 ) {
     val trailing: @Composable RowScope.() -> Unit = {
         if (showDragHandle) {
-            androidx.compose.material3.IconButton(
+            moe.rukamori.archivetune.liquid.material.IconButton(
                 onClick = { },
                 modifier = dragHandleModifier,
             ) {
@@ -196,7 +196,7 @@ fun LibraryPlaylistListItem(
                 )
             }
         }
-        androidx.compose.material3.IconButton(
+        moe.rukamori.archivetune.liquid.material.IconButton(
             onClick = {
                 menuState.show {
                     if (playlist.playlist.isEditable || playlist.songCount != 0) {

@@ -25,7 +25,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import moe.rukamori.archivetune.liquid.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -157,7 +157,7 @@ fun PlaylistSuggestionsSection(
                 modifier = Modifier.weight(1f),
             )
             if (currentSuggestions != null && currentSuggestions.totalQueries > 1) {
-                androidx.compose.material3.IconButton(
+                moe.rukamori.archivetune.liquid.material.IconButton(
                     onClick = remember(viewModel) { { viewModel.changeSuggestionPage(-1) } },
                     enabled = !isLoading && currentSuggestions.currentQueryIndex > 0,
                 ) {
@@ -166,7 +166,7 @@ fun PlaylistSuggestionsSection(
                         contentDescription = stringResource(R.string.widget_previous),
                     )
                 }
-                androidx.compose.material3.IconButton(
+                moe.rukamori.archivetune.liquid.material.IconButton(
                     onClick = remember(viewModel) { { viewModel.changeSuggestionPage(1) } },
                     enabled = !isLoading &&
                         currentSuggestions.currentQueryIndex < currentSuggestions.totalQueries - 1,

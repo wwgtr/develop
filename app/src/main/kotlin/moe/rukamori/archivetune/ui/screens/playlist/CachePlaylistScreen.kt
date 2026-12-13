@@ -321,7 +321,7 @@ fun CachePlaylistScreen(
                         isSelected = songWrapper.isSelected && selection,
                         showInLibraryIcon = true,
                         trailingContent = {
-                            androidx.compose.material3.IconButton(onClick = {
+                            moe.rukamori.archivetune.liquid.material.IconButton(onClick = {
                                 menuState.show {
                                     SongMenu(
                                         originalSong = songWrapper.item,
@@ -468,7 +468,7 @@ fun CachePlaylistScreen(
             actions = {
                 if (selection) {
                     val count = wrappedSongs.count { it.isSelected }
-                    androidx.compose.material3.IconButton(onClick = {
+                    moe.rukamori.archivetune.liquid.material.IconButton(onClick = {
                         wrappedSongs.filter { it.isSelected }.forEach {
                             viewModel.removeSongFromCache(it.item.id)
                         }
@@ -480,7 +480,7 @@ fun CachePlaylistScreen(
                         )
                     }
 
-                    androidx.compose.material3.IconButton(onClick = {
+                    moe.rukamori.archivetune.liquid.material.IconButton(onClick = {
                         if (count == wrappedSongs.size) {
                             wrappedSongs.forEach { it.isSelected = false }
                             selection = false
@@ -497,7 +497,7 @@ fun CachePlaylistScreen(
                         )
                     }
 
-                    androidx.compose.material3.IconButton(onClick = {
+                    moe.rukamori.archivetune.liquid.material.IconButton(onClick = {
                         menuState.show {
                             SelectionSongMenu(
                                 songSelection = wrappedSongs.filter { it.isSelected }.map { it.item },
@@ -516,14 +516,14 @@ fun CachePlaylistScreen(
                         )
                     }
                 } else if (!isSearching) {
-                    androidx.compose.material3.IconButton(onClick = { isSearching = true }) {
+                    moe.rukamori.archivetune.liquid.material.IconButton(onClick = { isSearching = true }) {
                         Icon(
                             painter = painterResource(R.drawable.search),
                             contentDescription = null,
                         )
                     }
                     if (wrappedSongs.isNotEmpty()) {
-                        androidx.compose.material3.IconButton(
+                        moe.rukamori.archivetune.liquid.material.IconButton(
                             onClick = {
                                 menuState.show {
                                     SelectionSongMenu(

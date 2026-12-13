@@ -51,7 +51,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
+import moe.rukamori.archivetune.liquid.material.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import moe.rukamori.archivetune.ui.component.BackAwareModalBottomSheet
@@ -60,7 +60,7 @@ import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import moe.rukamori.archivetune.liquid.material.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -674,7 +674,7 @@ private fun ModelPickerPreference(
                         trailingIcon =
                             if (searchQuery.isNotBlank()) {
                                 {
-                                    androidx.compose.material3.IconButton(
+                                    moe.rukamori.archivetune.liquid.material.IconButton(
                                         onClick = { onSearchQueryChange("") },
                                     ) {
                                         Icon(

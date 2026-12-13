@@ -955,7 +955,7 @@ fun LyricsV2(
 
         // ── Resume auto-scroll button ──
         if (isManualScrolling && isSynced) {
-            androidx.compose.material3.FilledTonalButton(
+            moe.rukamori.archivetune.liquid.material.FilledTonalButton(
                 onClick = {
                     isManualScrolling = false
                     scope.launch {

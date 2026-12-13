@@ -35,7 +35,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import moe.rukamori.archivetune.liquid.material.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
@@ -467,7 +467,7 @@ fun TopPlaylistScreen(
                             isPlaying = isPlaying,
                             showInLibraryIcon = true,
                             trailingContent = {
-                                androidx.compose.material3.IconButton(
+                                moe.rukamori.archivetune.liquid.material.IconButton(
                                     onClick = {
                                         menuState.show {
                                             SongMenu(
@@ -619,7 +619,7 @@ fun TopPlaylistScreen(
             actions = {
                 if (selection) {
                     val count = wrappedSongs.count { it.isSelected }
-                    androidx.compose.material3.IconButton(
+                    moe.rukamori.archivetune.liquid.material.IconButton(
                         onClick = {
                             if (count == wrappedSongs.size) {
                                 wrappedSongs.forEach { it.isSelected = false }
@@ -637,7 +637,7 @@ fun TopPlaylistScreen(
                         )
                     }
 
-                    androidx.compose.material3.IconButton(
+                    moe.rukamori.archivetune.liquid.material.IconButton(
                         onClick = {
                             menuState.show {
                                 SelectionSongMenu(
@@ -657,7 +657,7 @@ fun TopPlaylistScreen(
                         )
                     }
                 } else if (!isSearching) {
-                    androidx.compose.material3.IconButton(
+                    moe.rukamori.archivetune.liquid.material.IconButton(
                         onClick = { isSearching = true },
                     ) {
                         Icon(
@@ -667,7 +667,7 @@ fun TopPlaylistScreen(
                     }
 
                     if (wrappedSongs.isNotEmpty()) {
-                        androidx.compose.material3.IconButton(
+                        moe.rukamori.archivetune.liquid.material.IconButton(
                             onClick = {
                                 menuState.show {
                                     SelectionSongMenu(

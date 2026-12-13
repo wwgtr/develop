@@ -7,6 +7,7 @@
 
 package moe.rukamori.archivetune.ui.component
 
+import moe.rukamori.archivetune.liquid.material.LiquidSplitButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
@@ -16,7 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import moe.rukamori.archivetune.liquid.material.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
@@ -65,7 +66,7 @@ inline fun <reified T : Enum<T>> SortHeader(
         if (showSortDirection) {
             SplitButtonLayout(
                 leadingButton = {
-                    SplitButtonDefaults.TonalLeadingButton(
+                    LiquidSplitButton.TonalLeadingButton(
                         onClick = { menuExpanded = true },
                         modifier = Modifier.heightIn(min = SplitButtonDefaults.MediumContainerHeight),
                     ) {
@@ -77,7 +78,7 @@ inline fun <reified T : Enum<T>> SortHeader(
                     }
                 },
                 trailingButton = {
-                    SplitButtonDefaults.TonalTrailingButton(
+                    LiquidSplitButton.TonalTrailingButton(
                         checked = sortDescending,
                         onCheckedChange = onSortDescendingChange,
                         modifier =

@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import moe.rukamori.archivetune.liquid.material.LiquidSplitButton
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -40,11 +41,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import moe.rukamori.archivetune.liquid.material.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import moe.rukamori.archivetune.liquid.material.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -52,8 +53,8 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import moe.rukamori.archivetune.ui.component.BackAwareModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedIconButton
+import moe.rukamori.archivetune.liquid.material.OutlinedButton
+import moe.rukamori.archivetune.liquid.material.OutlinedIconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SplitButtonDefaults
@@ -61,7 +62,7 @@ import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import moe.rukamori.archivetune.liquid.material.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
@@ -883,7 +884,7 @@ private fun AccountSwitcherSplitButton(
 
     SplitButtonLayout(
         leadingButton = {
-            SplitButtonDefaults.LeadingButton(
+            LiquidSplitButton.LeadingButton(
                 onClick = onViewAccount,
                 modifier = Modifier.heightIn(min = splitHeight),
                 shapes = SplitButtonDefaults.leadingButtonShapesFor(splitHeight),
@@ -902,7 +903,7 @@ private fun AccountSwitcherSplitButton(
             }
         },
         trailingButton = {
-            SplitButtonDefaults.TrailingButton(
+            LiquidSplitButton.TrailingButton(
                 checked = switcherOpen,
                 onCheckedChange = { checked -> if (checked) onOpenSwitcher() },
                 modifier = Modifier.heightIn(min = splitHeight),

@@ -9,6 +9,7 @@
 
 package moe.rukamori.archivetune.ui.screens.library
 
+import moe.rukamori.archivetune.liquid.material.LiquidSplitButton
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -46,13 +47,13 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.material3.Button
+import moe.rukamori.archivetune.liquid.material.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
+import moe.rukamori.archivetune.liquid.material.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
@@ -61,8 +62,8 @@ import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.ToggleButton
+import moe.rukamori.archivetune.liquid.material.TextButton
+import moe.rukamori.archivetune.liquid.material.ToggleButton
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -473,7 +474,7 @@ internal fun LibrarySortButton(
     Box(modifier = modifier) {
         SplitButtonLayout(
             leadingButton = {
-                SplitButtonDefaults.TonalLeadingButton(
+                LiquidSplitButton.TonalLeadingButton(
                     onClick = {
                         if (directionEnabled) onToggleDirection() else menuOpen = true
                     },
@@ -504,7 +505,7 @@ internal fun LibrarySortButton(
                 }
             },
             trailingButton = {
-                SplitButtonDefaults.TonalTrailingButton(
+                LiquidSplitButton.TonalTrailingButton(
                     checked = menuOpen,
                     onCheckedChange = { menuOpen = it },
                     modifier = Modifier.heightIn(min = 48.dp),
