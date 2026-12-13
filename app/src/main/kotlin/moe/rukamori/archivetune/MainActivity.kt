@@ -15,6 +15,9 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.VpnService
+import androidx.activity.result.contract.ActivityResultContracts
+import moe.rukamori.archivetune.warp.WarpManager
 import android.content.ServiceConnection
 import android.net.Uri
 import android.os.Build
@@ -614,8 +617,32 @@ class MainActivity : ComponentActivity() {
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @OptIn(ExperimentalMaterial3Api::class)
+    private val warpPermission =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            lifecycleScope.launch {
+                if (result.resultCode == RESULT_OK) {
+                    WarpManager.connect(applicationContext)
+                } else {
+                    WarpManager.setAutoEnabled(applicationContext, false)
+                }
+            }
+        }
+
+    private fun startWarpIfNeeded() {
+        lifecycleScope.launch {
+            if (!WarpManager.shouldAutoConnect(applicationContext)) return@launch
+            val permissionIntent = VpnService.prepare(this@MainActivity)
+            if (permissionIntent != null) {
+                warpPermission.launch(permissionIntent)
+            } else {
+                WarpManager.connect(applicationContext)
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) startWarpIfNeeded()
 
         onBackPressedDispatcher.addCallback(
             this,

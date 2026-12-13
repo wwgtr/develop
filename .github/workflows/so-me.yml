@@ -1,0 +1,82 @@
+name: Build so.me APK
+
+on:
+  push:
+    branches: [so-me-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+
+      - name: Generate translation contributor credits
+        run: python scripts/generate_translation_contributors.py
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '27'
+          distribution: temurin
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build release APK
+        shell: bash
+        env:
+          RELEASE_GITHUB_OWNER: ${{ github.repository_owner }}
+          RELEASE_GITHUB_REPO: ${{ github.event.repository.name }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          if ! ./gradlew --console=plain assembleGmsMobileUniversalRelease 2>&1 | tee build.log; then
+            # Surface the first errors as annotations on the run page.
+            grep -E "^e:|error:|^ERROR|What went wrong|^> |Missing class" build.log | head -n 10 |
+              while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+
+      - name: Sign APK
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          APK="$(find app/build/outputs/apk -name '*.apk' | head -n 1)"
+          if [ -n "$KEYSTORE_B64" ]; then
+            KEYSTORE="$RUNNER_TEMP/release.keystore"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$KEYSTORE"
+            export KEY_PASS="${KEY_PASS:-$STORE_PASS}"
+          else
+            echo "::warning::No KEYSTORE secret, signing with the repository's public debug key (testing only)."
+            KEYSTORE=app/persistent-debug.keystore
+            KEY_ALIAS=androiddebugkey
+            export STORE_PASS=android KEY_PASS=android
+          fi
+          "$TOOLS/zipalign" -f -P 16 4 "$APK" aligned.apk
+          "$TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out so.me.apk aligned.apk
+          "$TOOLS/apksigner" verify so.me.apk
+          "$TOOLS/aapt2" dump badging so.me.apk | grep "^package: name='so.me'"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: so.me-apk
+          path: so.me.apk
+          if-no-files-found: error

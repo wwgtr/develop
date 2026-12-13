@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warp_title">Cloudflare WARP</string>
+    <string name="warp_auto_syria">تشغيل تلقائي في سوريا</string>
+    <string name="warp_auto_syria_desc">يمرر اتصال هذا التطبيق عبر WARP ولا يغير دولتك. تفعيله يعني الموافقة على شروط Cloudflare WARP.</string>
+</resources>

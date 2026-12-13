@@ -153,3 +153,5 @@
 
 # engine HTTP Android/OkHttp Ktor
 -dontwarn kotlinx.coroutines.**
+
+-keep class com.wireguard.android.backend.** { *; }

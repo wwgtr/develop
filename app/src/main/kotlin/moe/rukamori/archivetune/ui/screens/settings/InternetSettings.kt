@@ -7,6 +7,12 @@
 
 package moe.rukamori.archivetune.ui.screens.settings
 
+import android.app.Activity
+import android.net.VpnService
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import moe.rukamori.archivetune.warp.WarpAutoKey
+import moe.rukamori.archivetune.warp.WarpManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -145,6 +151,15 @@ fun InternetSettings(navController: NavController) {
     val (proxyPassword, onProxyPasswordChange) = rememberPreference(key = ProxyPasswordKey, defaultValue = "")
     val (streamBypassProxy, onStreamBypassProxyChange) = rememberPreference(key = StreamBypassProxyKey, defaultValue = false)
 
+    val (warpAuto, onWarpAutoChange) = rememberPreference(key = WarpAutoKey, defaultValue = true)
+    val warpPermission =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                onWarpAutoChange(true)
+                scope.launch { WarpManager.connect(context.applicationContext) }
+            }
+        }
+
     var testingProxy by remember { mutableStateOf(false) }
     var testResult by remember { mutableStateOf<String?>(null) }
 
@@ -206,6 +221,35 @@ fun InternetSettings(navController: NavController) {
                         title = { Text(stringResource(R.string.dns_custom_url)) },
                         value = customDnsUrl,
                         onValueChange = onCustomDnsUrlChange,
+                    )
+                }
+            }
+
+            PreferenceGroup(title = stringResource(R.string.warp_title)) {
+                item {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.warp_auto_syria)) },
+                        description = stringResource(R.string.warp_auto_syria_desc),
+                        icon = { Icon(painterResource(R.drawable.security), null) },
+                        checked = warpAuto,
+                        onCheckedChange = { enabled ->
+                            if (!enabled) {
+                                onWarpAutoChange(false)
+                                scope.launch { WarpManager.disconnect(context.applicationContext) }
+                            } else {
+                                val permissionIntent = VpnService.prepare(context)
+                                if (permissionIntent != null) {
+                                    warpPermission.launch(permissionIntent)
+                                } else {
+                                    onWarpAutoChange(true)
+                                    scope.launch {
+                                        if (WarpManager.shouldAutoConnect(context.applicationContext)) {
+                                            WarpManager.connect(context.applicationContext)
+                                        }
+                                    }
+                                }
+                            }
+                        },
                     )
                 }
             }

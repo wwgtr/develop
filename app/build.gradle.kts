@@ -64,7 +64,7 @@ android {
     compileSdkMinor = 2
 
     defaultConfig {
-    applicationId = "moe.rukamori.archivetune"
+    applicationId = "so.me"
         minSdk = 26
         targetSdk = 37
         versionCode = 144
@@ -242,7 +242,7 @@ android {
     }
 
     compileOptions {
-        isCoreLibraryDesugaringEnabled = false
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
@@ -297,6 +297,7 @@ ksp {
 
 dependencies {
     implementation(libs.guava)
+    implementation(libs.wireguard.tunnel)
     implementation(libs.coroutines.guava)
     implementation(libs.concurrent.futures)
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warp_title">Cloudflare WARP</string>
+    <string name="warp_auto_syria">Auto-connect in Syria</string>
+    <string name="warp_auto_syria_desc">Routes this app through WARP. Does not change your country. Enabling it accepts Cloudflare\'s WARP terms.</string>
+</resources>
