@@ -264,7 +264,7 @@ fun ToggleButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     shapes: Any? = null,
-    colors: ToggleButtonColors = ToggleButtonDefaults.toggleButtonColors(),
+    colors: ToggleButtonColors = ToggleButtonDefaults.colors(),
     elevation: Any? = null,
     border: Any? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
